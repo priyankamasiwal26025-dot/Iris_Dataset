@@ -11,12 +11,15 @@ from flask import Flask, request, jsonify
 MODEL_PATH = os.getenv("MODEL_PATH", "model/iris.pkl")
 
 #App
-
 app = Flask(__name__)
 
-
-
 #load once at startup
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Iris Dataset Model API is running successfully!",
+        "usage": "POST JSON to /predict to get predictions."
+    })
 
 try:
     model = joblib.load(MODEL_PATH)
